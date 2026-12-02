@@ -1,0 +1,8 @@
+{
+  "name": "Ayur Chain",
+  "description": "A central hub for farmers, quality testers, and customers to connect and interact within the agricultural ecosystem.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

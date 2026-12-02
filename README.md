@@ -1,99 +1,43 @@
-# 🌿 AyurChain – Ayurvedic Supply Chain Traceability
+# AyurChain — Ayurvedic Supply Chain Traceability
 
-AyurChain is a web-based prototype designed to improve transparency and traceability in the Ayurvedic supply chain. It connects farmers, quality testers and customers through a unified digital platform.
+A React and TypeScript frontend prototype demonstrating how farmers, quality testers and customers could interact with herb provenance records.
 
-## 🚀 Live Demo
+[Live demo](https://ayur-chain-blond.vercel.app/)
 
-[Launch AyurChain](https://ayur-chain-blond.vercel.app/)
+## Implemented workflows
 
-## Key Features
+| Portal | Source-based capabilities |
+| --- | --- |
+| Farmer | Harvest form, browser geolocation, draggable map marker, image upload, Gemini-assisted image matching, generated batch record |
+| Quality tester | Mock batch lookup, moisture and pesticide threshold checks, approval/rejection and downloadable QR generation |
+| Customer | Mock batch lookup, camera QR scanning and product details |
+| Shared | English, Tamil and Hindi interface; signup/sign-in and password recovery demonstration |
 
-### Farmer Portal
-- Farmer registration and login interface
-- Herbal product management
-- AI-assisted agricultural guidance
-- Farmer dashboard
+A product-context chatbot uses the Google GenAI SDK and streamed responses.
 
-### Quality Tester Portal
-- Dedicated quality tester dashboard
-- Product quality verification interface
-- Product assessment and tracking
+## Architecture
 
-### Customer Portal
-- Product information and traceability interface
-- QR code-based product identification interface
-- Product quality information
+App.tsx manages portal navigation and view state. FarmerDashboard, TesterDashboard and CustomerPortal implement role-specific interactions. LanguageContext and lib/translations.ts provide localization. QR generation uses qrcode; scanning uses html5-qrcode.
 
-### AI Assistance
-- Google Gemini AI integration
-- Interactive chatbot
-- AI-assisted farmer support
-
-### Multilingual Support
-- English
-- Tamil
-- Hindi
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| React | Frontend development |
-| TypeScript | Type-safe programming |
-| Vite | Development and build tool |
-| Google Gemini AI | AI assistance |
-| Vercel | Cloud deployment |
-| GitHub | Version control |
-
-## Installation and Setup
-
-### Clone the repository
+## Local setup
 
 ```bash
 git clone https://github.com/Mohxnrxy/ayur-chain.git
 cd ayur-chain
-```
-
-### Install dependencies
-
-```bash
 npm install
-```
-
-### Run locally
-
-```bash
 npm run dev
 ```
 
-### Build for production
+Build with npm run build and preview with npm run preview. Camera and geolocation require browser permission and a secure context (HTTPS or localhost).
 
-```bash
-npm run build
-```
+## AI configuration and limitations
 
-## Project Status
+AI components reference process.env.API_KEY. A working Gemini configuration is required for those features; the current frontend should not be treated as a secure place for a private API key. Use a server-side proxy before deploying AI functionality with real credentials.
 
-AyurChain is currently a frontend prototype. Authentication, product verification and supply chain workflows are demonstrated through the user interface. Production-ready authentication, persistent database storage, blockchain integration and secure server-side AI integration are planned for future development.
+This is a frontend prototype, not a production traceability platform. Batch lookups use mock data, and the generated record is not evidence of a blockchain transaction. Authentication, persistent storage and real cross-portal synchronization are not established by the current implementation. Quality thresholds and AI image matching are demonstration logic, not certified laboratory or botanical verification. QR payloads alone do not establish authenticity.
 
-## Future Enhancements
+## Related repository
 
-- Blockchain-based product traceability
-- Secure backend authentication
-- Real-time database integration
-- QR code-based product verification
-- Digital quality certificates
-- Secure AI-powered agricultural recommendations
+[AyurHerb-Traceability](https://github.com/Mohxnrxy/AyurHerb-Traceability) describes the broader project concept.
 
-## Developer
-
-**Mohan Raj**
-
-B.Tech – Artificial Intelligence and Data Science
-
-GitHub: [Mohxnrxy](https://github.com/Mohxnrxy)
-
-## Project Links
-
-- [Live Application](https://ayur-chain-blond.vercel.app/)
-- [GitHub Repository](https://github.com/Mohxnrxy/ayur-chain)
+**Author:** [Mohan Raj](https://github.com/Mohxnrxy)
